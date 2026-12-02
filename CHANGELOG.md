@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Gleaner 2.15.12 site refresh and collection post**: mirror the upstream README changelog
+  entry, the new `collection` skill row and ChatGPT Page collection section, and the five-skill
+  counts. Add a fifth skill card to the homepage, a 2.15.12 section in the 2.13 to 2.15 release
+  post, a new post on the ChatGPT Page collection (`src/content/posts/gleaner-page-collection.md`),
+  and move the sync bookmark to `c206de3`.
 - **Gleaner 2.15.11 site refresh**: add 2.15.11 (Claude Code pre-approves the read-only
   Claude in Chrome tools during glean and youtube saves) to the 2.13 to 2.15 release post,
   mirror its upstream README changelog entry, and move the sync bookmark to `0f466ec`.
