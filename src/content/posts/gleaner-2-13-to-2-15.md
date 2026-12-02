@@ -1,7 +1,7 @@
 ---
 title: 'Gleaner 2.13 to 2.15: bookmarks, a clip list, and editable pages in ChatGPT'
 pubDate: 2026-11-07
-description: 'Gleaner updates through 2.15.11: bookmarks, clip lists, Further reading, full clips in chat, editable Pages in ChatGPT, the renamed marketplace, more reliable page and video reads, and fewer Chrome approvals in Claude Code.'
+description: 'Gleaner updates through 2.15.12: bookmarks, clip lists, Further reading, full clips in chat, editable Pages in ChatGPT, the renamed marketplace, more reliable page and video reads, and fewer Chrome approvals in Claude Code, and a ChatGPT Page collection.'
 author: 'Shawn Sandy'
 tags: ['gleaner', 'chatgpt', 'claude-code', 'plugins', 'changelog']
 publish: true
@@ -11,7 +11,7 @@ Gleaner went from 2.12.2 to 2.15.6 between October 27 and November 7, 2026,
 after [the 2.12 post](/posts/gleaner-2-12). That is 18 releases, so this post
 groups them by what you notice rather than walking through each one.
 
-Updated November 22, 2026 to include the five releases through **2.15.11**.
+Updated December 1, 2026 to include the six releases through **2.15.12**.
 
 Three changes matter most. Every save now shows the whole clip in the chat, on
 every host. Clips now end with links to read next, when the page has good ones. And ChatGPT now saves
@@ -35,6 +35,12 @@ The marketplace was renamed to `gleaner` in 2.15.8. Existing installs from
 `shawn-sandy` need a reinstall; follow the
 [migration steps](https://github.com/shawn-sandy/gleaner#upgrading-from-shawn-sandy-to-gleaner)
 to keep your data.
+
+## 2.15.12: a Page collection in ChatGPT
+
+A new `collection` skill opens, creates, or refreshes a private Page that links
+to your saved clip Pages. It has its own post:
+[Your ChatGPT clips on one page](/posts/gleaner-page-collection).
 
 ## 2.15.7 to 2.15.11: installation, more reliable reads, and fewer approvals
 
@@ -220,9 +226,10 @@ see on a phone: the formatted clip in the chat, and a separate download link.
 For a session clip, Gleaner saves only the messages it can actually read. It
 won't rebuild earlier ones from memory.
 
-## Where Gleaner stands at 2.15.11
+## Where Gleaner stands at 2.15.12
 
-- **Four skills:** `glean`, `youtube`, `preferences`, and `follow-up`.
+- **Five skills:** `glean`, `youtube`, `preferences`, `follow-up`, and
+  `collection`.
 - **In the chat by default:** the whole clip, on every host. Claude adds an
   HTML file. ChatGPT also makes a private editable Page and links to it, or
   gives a Markdown file if Page tools are missing.
@@ -245,4 +252,4 @@ earlier release. Where it calls the chat, or a Markdown download, ChatGPT's
 default, a ChatGPT save now makes an editable Page unless you choose
 otherwise. Every published release, with its
 notes, is on the [changelog](/changelog). The source is on
-[GitHub](https://github.com/shawn-sandy/gleaner/blob/0f466ec2f3841f2940c7f92027bbe2ded647a75f/README.md).
+[GitHub](https://github.com/shawn-sandy/gleaner/blob/c206de32ef33800591fd7ceb392c85d70dbd756c/README.md).
