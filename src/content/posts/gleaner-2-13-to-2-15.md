@@ -39,7 +39,7 @@ to keep your data.
 ## 2.15.12: a Page collection in ChatGPT
 
 A new `collection` skill opens, creates, or refreshes a private Page that links
-to your saved clip Pages. It has its own post:
+to your saved clip Pages as of your last refresh. It has its own post:
 [Your ChatGPT clips on one page](/posts/gleaner-page-collection).
 
 ## 2.15.7 to 2.15.11: installation, more reliable reads, and fewer approvals

@@ -128,7 +128,7 @@ claude plugin marketplace add shawn-sandy/gleaner
 claude plugin install gleaner@gleaner --scope user
 ```
 
-In Claude Code the skills are also available as `/gleaner:glean`, `/gleaner:youtube`, `/gleaner:preferences`, and `/gleaner:follow-up`.
+In Claude Code the skills are also available as `/gleaner:glean`, `/gleaner:youtube`, `/gleaner:preferences`, `/gleaner:follow-up`, and `/gleaner:collection`.
 
 ### Claude Code desktop
 
@@ -749,6 +749,13 @@ gleaner/
 │       ├── README.md               # plugin README, shown as the Anthropic directory listing's description
 │       └── skills/
 │           ├── README.md           # usage guide for all five skills
+│           ├── collection/
+│           │   ├── agents/
+│           │   │   └── openai.yaml # collection skill display metadata
+│           │   ├── assets/         # icon-small.png and icon-large.png
+│           │   ├── references/
+│           │   │   └── maintenance.md # create and refresh rules
+│           │   └── SKILL.md        # open, create, or refresh a ChatGPT Page collection
 │           ├── follow-up/
 │           │   ├── agents/
 │           │   │   └── openai.yaml # follow-up skill display metadata
