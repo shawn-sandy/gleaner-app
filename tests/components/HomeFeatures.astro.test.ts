@@ -51,6 +51,15 @@ describe('HomeFeatures', () => {
     expect(count).toBe(cards.length)
   })
 
+  it('shows the ChatGPT Rename skill and updated collection examples', async () => {
+    const html = await render()
+    expect(html).toContain('/gleaner:rename')
+    expect(html).toContain('suggest chat title')
+    expect(html).toContain('preview and confirmation')
+    expect(html).toContain('add Gleaner chats to my collection')
+    expect(html).toContain('Collection and Rename are ChatGPT-only')
+  })
+
   it('hides the numbered markers from screen readers, leaving the meaning to the list', async () => {
     const html = await render()
     const markers = [...html.matchAll(/<span\b[^>]*class="[^"]*home-features__marker[^"]*"[^>]*>/g)]
