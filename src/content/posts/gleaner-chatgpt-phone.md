@@ -47,7 +47,7 @@ clip also shows right in the chat, with its links, tags, and note, and Gleaner
 adds a link to the Page once it has checked the Page exists.
 
 - **Your choices win.** Say "save to Drive", name a folder, or set a default with
-  `/gleaner:preferences setup`, and the clip goes there instead.
+  `@gleaner set up my save preferences`, and the clip goes there instead.
 - **Want a file?** Ask for the clip as Markdown. The export includes any edits
   you made to the Page.
 - **No Page tools?** Gleaner says so and puts the clip in the chat as a Markdown

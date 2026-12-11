@@ -53,7 +53,10 @@ describe('HomeFeatures', () => {
 
   it('shows the ChatGPT Rename skill and updated collection examples', async () => {
     const html = await render()
-    expect(html).toContain('/gleaner:rename')
+    expect(html).toContain('@gleaner')
+    expect(html).toContain('/gleaner:glean')
+    expect(html).not.toContain('/gleaner:rename')
+    expect(html).not.toContain('/gleaner:collection')
     expect(html).toContain('suggest chat title')
     expect(html).toContain('preview and confirmation')
     expect(html).toContain('add Gleaner chats to my collection')

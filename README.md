@@ -72,26 +72,27 @@ Gleaner: Here's "Motion timing guidelines" as an HTML file, filed under Design E
 - **Search by asking.** "What did I save about Cowork?" returns a sortable table. Ask for a spreadsheet snapshot whenever you want one. Every save tags its chat with a plain `Gleaner clip` line, so where your host can search past conversations, a search can also point you to the chat a clip was kept in.
 - **Next steps, suggested.** Ask "what should I follow up on?" and Gleaner suggests three next steps drawn from a clip's note, takeaways, and links, then saves them to the clip.
 - **Editable Pages and full chat output.** Unconfigured ChatGPT saves default to a private editable Page with the full clip in chat and a verified link. Markdown chat/files apply to raw-file requests, explicit chat delivery, or eligible missing-tool fallback. Claude keeps HTML chat delivery by default. Explicit or saved destinations can select Drive, Notion, artifacts, Cowork, or your Claude Code project.
-- **Your defaults, remembered.** Pick a destination and format once with `/gleaner:preferences setup`, override them for a project or a single save, and optionally sync them across devices through Google Drive.
+- **Your defaults, remembered.** Pick a destination and format once with `@gleaner set up my save preferences` in ChatGPT or `/gleaner:preferences setup` in Claude Code, override them for a project or a single save, and optionally sync them across devices through Google Drive.
 - **Works where you browse.** The Chrome side panel, the built-in browser in Claude Code desktop, or ChatGPT's connected Chrome tabs and Work browser. Hand it a URL and it opens or fetches the page for you.
 
 ## Skills
 
-Gleaner includes five skills:
+Gleaner includes six skills:
 
-| Skill                                                                                                       | Claude Code command    | Use it for                                                                                     |
-| ----------------------------------------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------- |
-| [glean](https://github.com/shawn-sandy/gleaner/blob/main/plugins/gleaner/skills/glean/SKILL.md)             | `/gleaner:glean`       | Save pages, collect passages, keep answers, and find saved clips                               |
-| [youtube](https://github.com/shawn-sandy/gleaner/blob/main/plugins/gleaner/skills/youtube/SKILL.md)         | `/gleaner:youtube`     | Save videos from their transcript or description, with channel and timestamped key moments     |
-| [preferences](https://github.com/shawn-sandy/gleaner/blob/main/plugins/gleaner/skills/preferences/SKILL.md) | `/gleaner:preferences` | Shared destinations, formats, setup, and sync                                                  |
-| [follow-up](https://github.com/shawn-sandy/gleaner/blob/main/plugins/gleaner/skills/follow-up/SKILL.md)     | `/gleaner:follow-up`   | Suggest three follow-ups for a saved clip and save them to it, or ask what you want to do next |
-| [collection](https://github.com/shawn-sandy/gleaner/blob/main/plugins/gleaner/skills/collection/SKILL.md)   | `/gleaner:collection`  | Open, create, or refresh a private collection of Gleaner clip Pages in ChatGPT                 |
+| Skill                                                                                                       | ChatGPT example                             | Claude Code command          | Use it for                                                                                     |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------- |
+| [glean](https://github.com/shawn-sandy/gleaner/blob/main/plugins/gleaner/skills/glean/SKILL.md)             | `@gleaner save this page`                   | `/gleaner:glean`             | Save pages, collect passages, keep answers, and find saved clips                               |
+| [youtube](https://github.com/shawn-sandy/gleaner/blob/main/plugins/gleaner/skills/youtube/SKILL.md)         | `@gleaner save this video`                  | `/gleaner:youtube`           | Save videos from their transcript or description, with channel and timestamped key moments     |
+| [preferences](https://github.com/shawn-sandy/gleaner/blob/main/plugins/gleaner/skills/preferences/SKILL.md) | `@gleaner set up my save preferences`       | `/gleaner:preferences`       | Shared destinations, formats, setup, and sync                                                  |
+| [follow-up](https://github.com/shawn-sandy/gleaner/blob/main/plugins/gleaner/skills/follow-up/SKILL.md)     | `@gleaner suggest follow-ups for this clip` | `/gleaner:follow-up`         | Suggest three follow-ups for a saved clip and save them to it, or ask what you want to do next |
+| [collection](https://github.com/shawn-sandy/gleaner/blob/main/plugins/gleaner/skills/collection/SKILL.md)   | `@gleaner open my Gleaner collection`       | Not supported (ChatGPT only) | Open, create, or refresh a private collection of Gleaner clip Pages in ChatGPT                 |
+| [rename](https://github.com/shawn-sandy/gleaner/blob/main/plugins/gleaner/skills/rename/SKILL.md)           | `@gleaner suggest chat title`               | Not supported (ChatGPT only) | Preview and confirm conversation title changes                                                 |
 
-Use plain-language requests or invoke a command directly in Claude Code. The `youtube` skill uses `glean` for destinations, tags, duplicate checks, and saving. See the [skills usage guide](plugins/gleaner/skills/README.md) for examples.
+In ChatGPT, type `@` and select Gleaner from the plugin picker, then describe the task (for example, `@gleaner save this page`). The mention selects the plugin; Gleaner chooses the appropriate skill from the request. In Claude Code, invoke supported skills with `/gleaner:<skill>` or ask in plain language. Collection and Rename work only in ChatGPT. The `youtube` skill uses `glean` for destinations, tags, duplicate checks, and saving. See the [skills usage guide](plugins/gleaner/skills/README.md) for examples.
 
 ## ChatGPT marketplace
 
-Gleaner uses the same GitHub marketplace manifest for Claude and ChatGPT. In ChatGPT workspaces that support GitHub marketplace imports, import `https://github.com/shawn-sandy/gleaner` from the workspace's Plugins settings. The root manifest registers all five skills (`glean`, `youtube`, `preferences`, `follow-up`, and `collection`) through the Gleaner plugin. Browser and Google Drive access must be connected separately; importing the plugin does not grant them.
+Gleaner uses the same GitHub marketplace manifest for Claude and ChatGPT. In ChatGPT workspaces that support GitHub marketplace imports, import `https://github.com/shawn-sandy/gleaner` from the workspace's Plugins settings. The root manifest registers all six skills (`glean`, `youtube`, `preferences`, `follow-up`, `collection`, and `rename`) through the Gleaner plugin. Browser and Google Drive access must be connected separately; importing the plugin does not grant them.
 
 See [ChatGPT marketplace setup and compatibility](https://github.com/shawn-sandy/gleaner/blob/main/docs/chatgpt-marketplace.md) for installation, supported browser surfaces, limitations, and a manual test checklist. ChatGPT marketplace import requires verification in an eligible workspace.
 
@@ -165,7 +166,7 @@ If you installed the earlier **page-to-project** skill, remove it so the two don
 1. Open any article in Chrome.
 2. Open the Claude side panel and say **"save this page."**
 3. Gleaner shows the full clip directly in the conversation. Claude also supplies an HTML (`.html`) download when attachments are supported. In ChatGPT, an unconfigured save creates a private editable Page and adds its verified link; explicit destinations and raw-file requests take precedence. Only missing required Page tools before a write allow the built-in default to fall back to Markdown chat/file delivery, with an explanation.
-4. Keep the verified Page link, or download/copy a chat-only clip. Without attachments, chat-only delivery includes the full inline clip and says no file was attached. To choose Drive, say "save to Drive" or set a default with `/gleaner:preferences setup`.
+4. Keep the verified Page link, or download/copy a chat-only clip. Without attachments, chat-only delivery includes the full inline clip and says no file was attached. To choose Drive, say "save to Drive" or set a default with `@gleaner set up my save preferences`.
 
 That's it. Everything below is optional.
 
@@ -228,7 +229,7 @@ Destinations require the relevant tools and access. Saved preferences apply unle
 
 ## Shared preferences
 
-Use `/gleaner:preferences setup`, `show`, `update`, `reset`, or `sync`, or ask naturally:
+In Claude Code, use `/gleaner:preferences setup`, `show`, `update`, `reset`, or `sync`. In ChatGPT, select `@gleaner` and ask naturally:
 
 ```text
 set up my save preferences
@@ -241,7 +242,7 @@ sync my preferences
 save this page here
 ```
 
-Gleaner skips first-save setup for its built-in defaults: an editable Page in ChatGPT and chat delivery in Claude. Page creation needs no setup or test Page; only actual creation and readback establish a save. Missing Page tools before a write permit explained Markdown fallback only for the built-in default. Gleaner mentions preference setup once instead. Run `/gleaner:preferences setup` to choose a default destination, format (left unset by default, so chat clips are Markdown in ChatGPT and HTML in Claude, and stored clips are Markdown wherever the destination supports it), and optional Drive sync. Choose “just this save” to continue with session settings and the existing environment defaults. Setup verifies an existing destination; it does not move clips or create research databases. Setup can also turn on an optional [clip list](#clip-list); the only thing it ever creates is a Notion `Clip List` database, and only after you say yes. “Always save here” persists at user scope; “save this here” and `--to` apply to that save only. Explicit project or session requests use that scope. Reset removes an override so the next default applies.
+Gleaner skips first-save setup for its built-in defaults: an editable Page in ChatGPT and chat delivery in Claude. Page creation needs no setup or test Page; only actual creation and readback establish a save. Missing Page tools before a write permit explained Markdown fallback only for the built-in default. Gleaner mentions preference setup once instead. Ask `@gleaner set up my save preferences` in ChatGPT or run `/gleaner:preferences setup` in Claude Code to choose a default destination, format (left unset by default, so chat clips are Markdown in ChatGPT and HTML in Claude, and stored clips are Markdown wherever the destination supports it), and optional Drive sync. Choose “just this save” to continue with session settings and the existing environment defaults. Setup verifies an existing destination; it does not move clips or create research databases. Setup can also turn on an optional [clip list](#clip-list); the only thing it ever creates is a Notion `Clip List` database, and only after you say yes. “Always save here” persists at user scope; “save this here” and `--to` apply to that save only. Explicit project or session requests use that scope. Reset removes an override so the next default applies.
 
 User preferences live at `$XDG_CONFIG_HOME/agent-preferences/preferences.yaml`, falling back to `~/.config/agent-preferences/preferences.yaml`. Project overrides live at `.agent-preferences/preferences.yaml` under the session project root. Resolution is explicit request (`--to` beats words), session, project, user, then existing skill defaults. Show reports each effective value and its scope, persistence location, and sync status. Page and YouTube saves use the same resolved preferences.
 
@@ -748,7 +749,7 @@ gleaner/
 │       │   └── icon.png            # 1,024 px plugin icon for Anthropic's directory, from gleaner-symbol.svg
 │       ├── README.md               # plugin README, shown as the Anthropic directory listing's description
 │       └── skills/
-│           ├── README.md           # usage guide for all five skills
+│           ├── README.md           # usage guide for all six skills
 │           ├── collection/
 │           │   ├── agents/
 │           │   │   └── openai.yaml # collection skill display metadata
@@ -806,7 +807,7 @@ npm ci
 npm run validate
 ```
 
-Run `npm run validate` before pushing. It checks all five Skills' YAML frontmatter and nonempty bodies, their `agents/openai.yaml` display metadata, marketplace and plugin JSON, required files, preference example schemas and destination references, and local file references in the Skills and installation guides. References include Markdown inline links, reference definitions, relative file paths with extensions in inline code, and metadata icons; fenced examples, remote URLs, and heading anchors are excluded. Markdownlint then checks repository Markdown using `.markdownlint-cli2.jsonc`.
+Run `npm run validate` before pushing. It checks all six Skills' YAML frontmatter and nonempty bodies, their `agents/openai.yaml` display metadata, marketplace and plugin JSON, required files, preference example schemas and destination references, and local file references in the Skills and installation guides. References include Markdown inline links, reference definitions, relative file paths with extensions in inline code, and metadata icons; fenced examples, remote URLs, and heading anchors are excluded. Markdownlint then checks repository Markdown using `.markdownlint-cli2.jsonc`.
 
 When `claude` is on `PATH`, validation also runs both existing strict checks:
 

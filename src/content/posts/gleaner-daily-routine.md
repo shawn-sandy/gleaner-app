@@ -13,7 +13,7 @@ it, updated November 9, 2026 for Gleaner 2.15.10.
 
 ## Once: pick where clips go
 
-Run `/gleaner:preferences setup`, or say "set up my save preferences."
+In ChatGPT, select `@gleaner` and ask "set up my save preferences." In Claude Code, run `/gleaner:preferences setup`.
 
 New, unconfigured ChatGPT clips default to private editable Pages when Page tools
 are available, with the full clip and a verified link in chat. Claude defaults to

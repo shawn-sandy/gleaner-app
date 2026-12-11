@@ -15,7 +15,7 @@ detail. Updated November 9, 2026 for Gleaner 2.15.10.
 
 > set up my save preferences
 
-Or run `/gleaner:preferences setup`. Gleaner asks for a default destination
+Or select `@gleaner` in ChatGPT and ask to set up your save preferences, or run `/gleaner:preferences setup` in Claude Code. Gleaner asks for a default destination
 and a format, then remembers them. Say "show my preferences" to check them
 later.
 
