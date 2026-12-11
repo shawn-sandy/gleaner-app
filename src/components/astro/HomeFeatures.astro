@@ -1,6 +1,6 @@
 ---
 /**
- * The homepage feature section under the Gleaner hero: the five skills, what
+ * The homepage feature section under the Gleaner hero: the six skills, what
  * every clip gets (the README's sample clip with numbered callouts), and the
  * places a clip can be saved.
  *
@@ -61,14 +61,22 @@ const skills = [
   },
   {
     name: 'collection',
-    title: 'One page that lists your clip Pages',
+    title: 'One page for your clips and chats',
     description:
-      'In ChatGPT, open, create, or refresh a private Gleaner Clip Library: an editable Page that links to your clip Pages. It updates only when you refresh it. Opening is read-only, and refreshing never changes your original clips.',
+      'In ChatGPT, open, create, or refresh your private Gleaner Clip Library. It links to clip Pages and can include verified Gleaner chats. Opening is read-only, and refreshing never changes your original clips.',
     asks: [
       'open my Gleaner collection',
       'create my Gleaner Page collection',
       'refresh my Gleaner Page collection',
+      'add Gleaner chats to my collection',
     ],
+  },
+  {
+    name: 'rename',
+    title: 'Find your Gleaner chats by name',
+    description:
+      'In ChatGPT, get a descriptive title suggestion for your first eligible completed clip, or ask to rename individual or scoped groups of Gleaner chats. Explicit renames require a preview and confirmation. Gleaner protects manually assigned titles and verifies changes.',
+    asks: ['suggest chat title', 'rename this chat', 'rename my Gleaner chats in this project'],
   },
 ]
 
@@ -124,11 +132,12 @@ const destinations = [
       </h2>
       <div class="home-features__lede">
         <p>
-          Gleaner has five skills, and you never have to choose. Describe what you want, and Claude
+          Gleaner has six skills, and you never have to choose. Describe what you want, and Claude
           or ChatGPT picks the right one from your words and the page you're on.
         </p>
         <p class="home-features__muted">
-          In Claude Code, you can also run each one by its command.
+          In Claude Code, use slash commands for supported skills. Collection and Rename are
+          ChatGPT-only.
         </p>
       </div>
     </div>
@@ -425,8 +434,7 @@ const destinations = [
     margin: 0;
   }
 
-  /* A grid of up to two columns, so the five skills make two by two and a
-     last card, instead of three and two stretched. Each card shares its row's four
+  /* A grid of up to two columns, so the six skills form three pairs. Each card shares its row's four
      tracks (head, title, description, phrases), so the phrase lists in a row
      start level even when one runs a line longer. */
   .home-features .home-features__skills {
