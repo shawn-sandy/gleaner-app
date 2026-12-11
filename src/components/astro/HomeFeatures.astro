@@ -61,6 +61,7 @@ const skills = [
   },
   {
     name: 'collection',
+    chatgptOnly: true,
     title: 'One page for your clips and chats',
     description:
       'In ChatGPT, open, create, or refresh your private Gleaner Clip Library. It links to clip Pages and can include verified Gleaner chats. Opening is read-only, and refreshing never changes your original clips.',
@@ -73,6 +74,7 @@ const skills = [
   },
   {
     name: 'rename',
+    chatgptOnly: true,
     title: 'Find your Gleaner chats by name',
     description:
       'In ChatGPT, get a descriptive title suggestion for your first eligible completed clip, or ask to rename individual or scoped groups of Gleaner chats. Explicit renames require a preview and confirmation. Gleaner protects manually assigned titles and verifies changes.',
@@ -136,8 +138,8 @@ const destinations = [
           or ChatGPT picks the right one from your words and the page you're on.
         </p>
         <p class="home-features__muted">
-          In Claude Code, use slash commands for supported skills. Collection and Rename are
-          ChatGPT-only.
+          In ChatGPT, type @ and select Gleaner, then use any example below. In Claude Code, use
+          slash commands for supported skills. Collection and Rename are ChatGPT-only.
         </p>
       </div>
     </div>
@@ -281,7 +283,10 @@ const destinations = [
           request takes precedence. Claude keeps HTML chat delivery and shows the full clip too.
           Name a destination or add <code class="home-features__inline-code">--to</code> for one save,
           or choose a supported default with{' '}
-          <code class="home-features__inline-code">/gleaner:preferences setup</code>.
+          <code class="home-features__inline-code">@gleaner</code> and ask to set up your save preferences
+          in ChatGPT, or use <code class="home-features__inline-code"
+            >/gleaner:preferences setup</code
+          > in Claude Code.
         </p>
       </div>
 

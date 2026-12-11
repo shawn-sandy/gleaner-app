@@ -1,7 +1,7 @@
 ---
 /**
- * One Gleaner skill as a card: its name, the `/gleaner:<name>` command that
- * calls it in Claude Code, what it is for, and a few things to say to it.
+ * One Gleaner skill as a card: its name, platform-specific invocation examples,
+ * what it is for, and a few things to say to it.
  *
  * Renders an `<li>`, so it belongs in a `<ul>`. Colours come from the
  * `[data-gleaner]` palette (`src/styles/gleaner-palette.css`) with light
@@ -24,6 +24,8 @@
 export type Props = {
   /** Skill name, which is also the command after `/gleaner:`. */
   name: string
+  /** Whether the workflow is available only in ChatGPT. */
+  chatgptOnly?: boolean
   /** One line on what the skill keeps. */
   title: string
   /** A sentence or two on how it works. */
@@ -32,13 +34,22 @@ export type Props = {
   asks: string[]
 }
 
-const { name, title, description, asks } = Astro.props
+const { name, title, description, asks, chatgptOnly = false } = Astro.props
 ---
 
 <li class="skill-card">
   <div class="skill-card__head">
     <h3 class="skill-card__name">{name}</h3>
-    <code class="skill-card__command">/gleaner:{name}</code>
+    <span>ChatGPT: <code class="skill-card__command">@gleaner {asks[0]}</code></span>
+    {
+      chatgptOnly ? (
+        <span>ChatGPT only</span>
+      ) : (
+        <span>
+          Claude Code: <code class="skill-card__command">/gleaner:{name}</code>
+        </span>
+      )
+    }
   </div>
   <p class="skill-card__title">{title}</p>
   <p class="skill-card__description">{description}</p>
@@ -97,6 +108,7 @@ const { name, title, description, asks } = Astro.props
     font-size: 0.8125rem;
     letter-spacing: normal;
     line-height: 1.4;
+    overflow-wrap: anywhere;
     padding: 0.25rem 0.75rem;
     text-transform: none;
   }

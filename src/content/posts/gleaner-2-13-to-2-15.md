@@ -129,7 +129,7 @@ row in a single place you choose:
 | Notion                   | A separate `Clip List` database                               |
 | A local or Cowork folder | A `Clip List.md` table                                        |
 
-It stays off until you turn it on with `/gleaner:preferences setup` or "keep my
+It stays off until you turn it on with `@gleaner set up my save preferences` in ChatGPT, `/gleaner:preferences setup` in Claude Code, or "keep my
 clip list in Notion". After that, every new clip, updated copy, chat clip, and
 YouTube save adds a row: date, title, category, type, tags, note, source link,
 clip link, and where it was saved. Say "don't list this" to skip one row, or
