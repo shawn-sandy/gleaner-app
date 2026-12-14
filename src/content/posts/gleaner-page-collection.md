@@ -1,14 +1,14 @@
 ---
 title: 'Your ChatGPT clips on one page'
 pubDate: 2026-12-01
-description: 'Gleaner 2.15.12 adds a collection for ChatGPT: one private Page that links to your clip Pages as of your last refresh. How to open, create, and refresh it, and what it never touches.'
+description: 'Gleaner 2.15.12 added a collection for ChatGPT: one private Page that links to your clips and chats as of your last refresh. Open, create, and refresh it, with original-chat links and chats-only refresh from 2.15.14.'
 author: 'Shawn Sandy'
 tags: ['gleaner', 'chatgpt', 'guide', 'plugins']
 publish: true
 ---
 
 In ChatGPT, Gleaner saves a clip as its own private, editable Page by default.
-That is easy to save and easy to lose track of. Gleaner 2.15.12 adds a
+That is easy to save and easy to lose track of. Gleaner 2.15.12 added a
 **collection**: a single Page, named **Gleaner Clip Library**, that links to
 your clip Pages. It needs ChatGPT with native Page tools, so it is for ChatGPT
 only. It hasn't been verified in the phone app yet: the release's own checklist
@@ -43,6 +43,27 @@ text, checked and unchecked review items, and the order of existing links. It
 doesn't remove a link because a scan no longer finds the clip. If there is no
 collection yet, it tells you and offers to create one instead.
 
+## Open the chat behind a clip
+
+Since 2.15.13, a clip's entry also has **Open original chat** when Gleaner can
+verify the conversation that made it. A refresh adds the link to older entries
+too. A clip with no verifiable chat keeps just its Page link. Shared Pages never
+get one.
+
+## Add your chats
+
+> add Gleaner chats to my collection
+
+Since 2.15.14, the collection can also have a **Gleaner chats** section: one
+entry per Gleaner conversation, even if it holds several clips or kept its clip
+in the chat. This is a chats-only refresh. It leaves your clip Pages and
+everything you wrote alone. It needs ChatGPT's conversation search or listing
+tools. If they are missing or only partly work, Gleaner says so and changes
+nothing it can't verify.
+
+For better chat titles, see
+[Find your Gleaner chats with better titles](/posts/gleaner-chat-rename).
+
 ## What it won't do
 
 - **No sharing.** It only writes to a collection that is private to you. If the
@@ -69,7 +90,8 @@ ChatGPT Pages. It won't build a file in its place.
 
 ## Update
 
-Gleaner 2.15.12 is the release that added it. For ChatGPT setup, see
+Gleaner 2.15.12 added the collection, 2.15.13 the original-chat links, and
+2.15.14 the chats section. Update to 2.15.14 or later for all three. For ChatGPT setup, see
 [Gleaner in ChatGPT and on your phone](/posts/gleaner-chatgpt-phone), then say
 "open my Gleaner collection". The release notes are in
 [the 2.13 to 2.15 post](/posts/gleaner-2-13-to-2-15).

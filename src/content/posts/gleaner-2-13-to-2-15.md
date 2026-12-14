@@ -1,7 +1,7 @@
 ---
 title: 'Gleaner 2.13 to 2.15: bookmarks, a clip list, and editable pages in ChatGPT'
 pubDate: 2026-11-07
-description: 'Gleaner updates through 2.15.12: bookmarks, clip lists, Further reading, full clips in chat, editable Pages in ChatGPT, the renamed marketplace, more reliable page and video reads, and fewer Chrome approvals in Claude Code, and a ChatGPT Page collection.'
+description: 'Gleaner updates through 2.15.17: bookmarks, clip lists, Further reading, full clips in chat, editable Pages in ChatGPT, the renamed marketplace, more reliable reads, a Page collection with chat links, and chat renaming.'
 author: 'Shawn Sandy'
 tags: ['gleaner', 'chatgpt', 'claude-code', 'plugins', 'changelog']
 publish: true
@@ -11,7 +11,7 @@ Gleaner went from 2.12.2 to 2.15.6 between October 27 and November 7, 2026,
 after [the 2.12 post](/posts/gleaner-2-12). That is 18 releases, so this post
 groups them by what you notice rather than walking through each one.
 
-Updated December 1, 2026 to include the six releases through **2.15.12**.
+Updated December 14, 2026 to include the releases through **2.15.17**.
 
 Three changes matter most. Every save now shows the whole clip in the chat, on
 every host. Clips now end with links to read next, when the page has good ones. And ChatGPT now saves
@@ -31,16 +31,52 @@ In the Claude app or Cowork, open **Customize → Plugins**, choose **Add → Ad
 marketplace**, enter `shawn-sandy/gleaner`, and install **Gleaner**. If a new
 command does not show up after an update in Claude Code, run `/reload-plugins`.
 
-The marketplace was renamed to `gleaner` in 2.15.8. Existing installs from
-`shawn-sandy` need a reinstall; follow the
-[migration steps](https://github.com/shawn-sandy/gleaner#upgrading-from-shawn-sandy-to-gleaner)
-to keep your data.
+### Installed before 2.15.8?
+
+The marketplace was renamed from `shawn-sandy` to `gleaner`, so the install ID
+is now `gleaner@gleaner`. Reinstall once from your shell:
+
+```bash
+claude plugin uninstall gleaner@shawn-sandy --keep-data
+claude plugin marketplace remove shawn-sandy
+claude plugin marketplace add shawn-sandy/gleaner
+claude plugin install gleaner@gleaner --scope user
+```
+
+`--keep-data` keeps your local data. Your clips and requests work as before.
+
+## 2.15.13 to 2.15.17: chat links, chat entries, and chat titles
+
+All ChatGPT-only, and all about finding the conversation behind a clip.
+
+- **2.15.13:** a collection entry gets **Open original chat** beside its clip
+  Page when Gleaner can verify the chat that made it. A refresh adds the link
+  to older entries.
+- **2.15.14:** the collection can list whole conversations in a **Gleaner
+  chats** section, one entry per chat, including chats where the clip stayed in
+  the conversation. Say "add Gleaner chats to my collection" for a chats-only
+  refresh.
+- **2.15.15:** every new Page save checks for the original chat's private link.
+  If it is verified, Gleaner adds an **Original chat** link to the Page and
+  reads it back. If not, it says why. If the link turns up later, it fills it in
+  on the same Page.
+- **2.15.16:** the first clip in a new Gleaner-only chat gets a suggested
+  descriptive title. Gleaner renames the chat only when it can verify the
+  change.
+- **2.15.17:** a new `rename` skill suggests titles, renames one chat after you
+  confirm, or previews a batch first. Details are in
+  [Find your Gleaner chats with better titles](/posts/gleaner-chat-rename).
+
+Claude Code doesn't change; `/gleaner:rename` there only says it is
+unsupported. The links need a private chat link Gleaner can verify, and
+shared Pages never get one.
 
 ## 2.15.12: a Page collection in ChatGPT
 
 A new `collection` skill opens, creates, or refreshes a private Page that links
 to your saved clip Pages as of your last refresh. It has its own post:
-[Your ChatGPT clips on one page](/posts/gleaner-page-collection).
+[Your ChatGPT clips on one page](/posts/gleaner-page-collection). Chat links and
+chat entries came in 2.15.13 and 2.15.14, above.
 
 ## 2.15.7 to 2.15.11: installation, more reliable reads, and fewer approvals
 
@@ -226,10 +262,10 @@ see on a phone: the formatted clip in the chat, and a separate download link.
 For a session clip, Gleaner saves only the messages it can actually read. It
 won't rebuild earlier ones from memory.
 
-## Where Gleaner stands at 2.15.12
+## Where Gleaner stands at 2.15.17
 
-- **Five skills:** `glean`, `youtube`, `preferences`, `follow-up`, and
-  `collection`.
+- **Six skills:** `glean`, `youtube`, `preferences`, `follow-up`,
+  `collection`, and `rename`.
 - **In the chat by default:** the whole clip, on every host. Claude adds an
   HTML file. ChatGPT also makes a private editable Page and links to it, or
   gives a Markdown file if Page tools are missing.
@@ -239,7 +275,10 @@ won't rebuild earlier ones from memory.
   private claude.ai artifact. An optional clip list
   keeps a row for each clip, wherever it went.
 - **Getting them out:** an index sheet, a browser bookmarks file, and, in
-  ChatGPT, a clip index file.
+  ChatGPT, a clip index file and a Page collection with links to your clips and
+  chats.
+- **Finding the chat:** in ChatGPT, Page clips link back to their original chat,
+  and `rename` gives your Gleaner chats clearer titles.
 - **Where it runs:** the Claude Chrome side panel, Claude Code's built-in
   browser, Claude in Chrome, and ChatGPT's connected Chrome tabs and Work
   browser.
@@ -252,4 +291,4 @@ earlier release. Where it calls the chat, or a Markdown download, ChatGPT's
 default, a ChatGPT save now makes an editable Page unless you choose
 otherwise. Every published release, with its
 notes, is on the [changelog](/changelog). The source is on
-[GitHub](https://github.com/shawn-sandy/gleaner/blob/c206de32ef33800591fd7ceb392c85d70dbd756c/README.md).
+[GitHub](https://github.com/shawn-sandy/gleaner/blob/9d2678e55d492b7a41de34cdc5b0e4cabd213a01/README.md).

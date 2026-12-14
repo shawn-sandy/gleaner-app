@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Gleaner 2.15.17 post refresh**: add 2.15.13 to 2.15.17 (original-chat links, chat entries in
+  the collection, chat backlink check, chat titles, and the rename skill) and an install note for
+  the 2.15.8 marketplace rename to the 2.13 to 2.15 post, bump its summary to 2.15.17, cover
+  2.15.13 and 2.15.14 in the collection post, and fix the 2.12 post's Claude preview line.
 - **Gleaner 2.15.12 site refresh and collection post**: mirror the upstream README changelog
   entry, the new `collection` skill row and ChatGPT Page collection section, and the five-skill
   counts. Add a fifth skill card to the homepage, a 2.15.12 section in the 2.13 to 2.15 release

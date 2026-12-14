@@ -110,7 +110,9 @@ where it was saved. This replaces the short structured preview in ChatGPT.
 - **A clip too long for one reply** comes in labeled parts, or Gleaner says
   what's left and offers to continue.
 
-Claude doesn't change: you still get the HTML file and the short preview.
+Claude didn't change in 2.12.1: you still got the HTML file and the short
+preview. Since 2.14.0, Claude shows the whole clip too, plus the HTML file.
+See [the 2.13 to 2.15 post](/posts/gleaner-2-13-to-2-15).
 
 ## 2.12.2: the right browser, and where Drive saves go
 
