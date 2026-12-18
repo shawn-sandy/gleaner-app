@@ -1,75 +1,36 @@
 ---
 title: 'Your ChatGPT clips on one page'
 pubDate: 2026-12-01
-description: 'Gleaner 2.15.12 adds a collection for ChatGPT: one private Page that links to your clip Pages as of your last refresh. How to open, create, and refresh it, and what it never touches.'
+description: 'Create, open, and refresh a private Gleaner Clip Library that links to saved ChatGPT Pages and verified original chats.'
 author: 'Shawn Sandy'
 tags: ['gleaner', 'chatgpt', 'guide', 'plugins']
 publish: true
 ---
 
-In ChatGPT, Gleaner saves a clip as its own private, editable Page by default.
-That is easy to save and easy to lose track of. Gleaner 2.15.12 adds a
-**collection**: a single Page, named **Gleaner Clip Library**, that links to
-your clip Pages. It needs ChatGPT with native Page tools, so it is for ChatGPT
-only. It hasn't been verified in the phone app yet: the release's own checklist
-still lists an Android check.
+The **Gleaner Clip Library** is a private, editable ChatGPT Page with links to your saved clips. Your clips stay where they are. The library just gives you one place to find them again. It’s not the built-in ChatGPT file Library or Gleaner’s [Markdown clip index](/posts/gleaner-find-saved-clips).
 
-## Open it
+## Create your library
 
-> open my Gleaner collection
+1. [Set up Gleaner in ChatGPT](/posts/gleaner-chatgpt-phone). The collection skill requires a chat with native ChatGPT Page tools.
+2. Type `@`, select **Gleaner**, and ask: **Create my Gleaner Page collection.**
+3. Tap the **Gleaner Clip Library** link in the reply. Gleaner creates a private Page with clips grouped by topic and a review queue. If you already have a verified collection, it returns that Page instead of making another one.
 
-Gleaner finds the collection and gives you its title and a link you can tap.
-Opening only reads. It never scans your clips, creates a Page, or edits
-anything. If a complete search finds no collection, it offers to create one. If
-more than one qualifies, it shows you the links and asks which you mean.
+## Save and add clips
 
-## Create it
+1. Give Gleaner a URL or point it at the material you want to keep. Ask: **Save this as a ChatGPT Page.** This makes the save destination explicit, even if your usual destination is Drive or Notion.
+2. Ask Gleaner: **Refresh my Gleaner Page collection.** This adds missing entries without changing the saved clips or your review queue. Where Gleaner can verify the original conversation, the clip gets an **Open original chat** link.
+3. To update only the separate **Gleaner chats** section, ask: **Add Gleaner chats to my collection.** This can include verified conversations that don’t have a saved Page.
 
-> create my Gleaner Page collection
+Creating the library doesn’t schedule a refresh. Refresh it whenever you want, or set up a separate recurring task if your ChatGPT workspace supports scheduled updates.
 
-Gleaner looks through your Pages first. If you already have a collection, it
-reuses that one. If there is none, it creates one private Page, with a review
-queue and topic headings that list your clip Pages. Your original clips stay
-where they are. Asking twice gives you the same Page, not a second one.
+## Open it again
 
-## Refresh it
+Ask Gleaner: **Open my Gleaner collection.** You’ll get a fresh link to the same Page. Opening doesn’t rescan your clips or change the library.
 
-> refresh my Gleaner Page collection
+## What’s included
 
-Gleaner adds links to clip Pages the collection is missing, under the closest
-existing heading. The collection only changes when you refresh it, so a clip
-saved after your last refresh isn't listed until you ask again. It leaves everything you wrote or checked off alone: manual
-text, checked and unchecked review items, and the order of existing links. It
-doesn't remove a link because a scan no longer finds the clip. If there is no
-collection yet, it tells you and offers to create one instead.
+The clip catalog indexes native ChatGPT Pages saved by Gleaner. It doesn’t import files from Google Drive, Notion, or Markdown attachments. The separate chat section depends on access to conversation history. If Gleaner can’t verify a Page or conversation, it leaves the uncertain entry out and reports the gap.
 
-## What it won't do
+Gleaner only writes to a collection it can verify is private to you. If more than one collection matches, it asks which one you want. The collection skill doesn’t run in Claude; it requires ChatGPT Pages.
 
-- **No sharing.** It only writes to a collection that is private to you. If the
-  Page is shared, or Gleaner can't confirm who can see it, it stops and changes
-  nothing.
-- **No guessing.** A Page with the right title but the wrong contents isn't a
-  collection. If more than one Page qualifies, Gleaner shows the links and asks
-  which you mean.
-- **No scheduling.** Nothing refreshes by itself. You ask when you want it.
-- **No other index.** The collection is separate from the
-  [Markdown clip index file](/posts/gleaner-find-saved-clips) and from the
-  optional clip list. Asking to refresh the clip index still updates the file.
-- **Partial lists are labeled.** If Gleaner can't read part of your Pages, it
-  reports the gap instead of calling the collection complete.
-
-Clips saved to Drive, Notion, or other destinations aren't included, and neither
-are ChatGPT clips that fell back to a Markdown file because Page tools were
-missing. The collection indexes the clip Pages Gleaner saved in ChatGPT.
-
-## In Claude Code
-
-`/gleaner:collection` exists, but it only explains that the workflow needs
-ChatGPT Pages. It won't build a file in its place.
-
-## Update
-
-Gleaner 2.15.12 is the release that added it. For ChatGPT setup, see
-[Gleaner in ChatGPT and on your phone](/posts/gleaner-chatgpt-phone), then say
-"open my Gleaner collection". The release notes are in
-[the 2.13 to 2.15 post](/posts/gleaner-2-13-to-2-15).
+The collection first shipped in Gleaner 2.15.12. See the [release roundup](/posts/gleaner-2-13-to-2-15) for its history.
